@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'
 import AuthorFact from '../components/AuthorFact.astro'
-import Resume from '../assets/adam-gonzales-resume-2023.pdf'
+import ResumeHref from '../assets/Adam Gonzales Developer Resume.pdf'
 import GitHubSection from '../components/GitHubSection.astro';
 import data from '../js/techExperience.json'
 import jobData from '../js/workHistory.json'
@@ -120,22 +120,13 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
   }
 
   .work-history__company-location {
-    font-size: var(--fs-h5)
-  }
-  
-  @media screen and (min-width: 500px) {
-    .work-history__tenure {
-      display: flex;
-      align-items: baseline;
-    }
+    font-size: var(--fs-h5);
+    margin-bottom: 0;
+    font-weight: var(--fw-regular);
   }
 
   .work-history__section {
     margin-bottom: 1em;
-  }
-
-  .work-history__responsibilities {
-    list-style-type: none;
   }
   
   .work-history__responsibilities > li {
@@ -204,7 +195,7 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
     <div class="container--max-width container--base-padding">
       <div class="experience__button-container">
         <h2 id="workHistory">Work History</h2>
-        <a class="brand-button" href={Resume} download>Download Resume</a>
+        <a class="brand-button" href={ResumeHref} download="Adam Gonzales - Web Developer - Resume.pdf">Download Resume</a>
       </div>
       {jobs.map(job => {
         const {jobTitle, companyName, companyLocation, technologyUsed, responsibilities, additionalResponsibilities, timeEmployed} = job
@@ -214,20 +205,21 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
             <div class="work-history__section">
               <h3 class="text--underline">{jobTitle}</h3>
               <div class="work-history__tenure">
-                <h4 class="work-history__company-name">{companyName}, <span class="work-history__company-location">{companyLocation}</span></h4>
+                <h4 class="work-history__company-name">{companyName}</h4>
+                <h4 class="work-history__company-location">{companyLocation}</h4>
                 <span>{timeEmployed}</span>
               </div>
             </div>
             <div class="work-history__section">
-              <h5 class="text--underline">Technologies Used:</h5>
-              <ul class="work-history__technology">
+              <h5 class="text--underline">Technologies and Tools:</h5>
+              <ul class="work-history__technology topic__row">
                 {technologyUsed.map((tech, i, {length}) => {
-                  return i === length -1 ? <li>{tech}</li> : <li>{tech},</li>
+                  return i === length -1 ? <li class="topic__badge">{tech}</li> : <li class="topic__badge">{tech}</li>
                 })}
               </ul>
             </div>
             <div class="work-history__section">
-              <h5 class="text--underline">Responsibilities:</h5>
+              <h5 class="text--underline">Key Contributions:</h5>
               <ul class="work-history__responsibilities">
                 {responsibilities.map(responsibility => <li>{responsibility}</li>)}
               </ul>
