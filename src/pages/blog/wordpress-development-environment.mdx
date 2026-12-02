@@ -1,0 +1,149 @@
+---
+layout: "../../layouts/BlogSingle.astro"
+pageTitle: "My Updated WordPress Developer Workflow"
+description: I needed a modern tooling setup for WordPress development.
+pubDate: 2026-09-19
+updatedDate:
+draft: false
+featuredImage:
+  url: "/images/blog/macbook-ghibli.jpg"
+  alt: "A cheerful MacBook Pro character confidently lifts a barbell in a bright, airy gym."
+tags: ["macos", "vite", "local", "wordpress"]
+---
+
+## Situation
+
+## Task
+
+## Action
+
+### Resolution
+
+I was looking for a modern web development workflow for WordPress. I needed a way to make changes to my CSS, JavaScript, and PHP files locally and see them immediately in my browser. In the past, I used [gulp](https://gulpjs.com) for this. I have no problem with using gulp but I wanted to see what other workflows were available.
+
+First, I decided to use [Local](https://localwp.com/) for my local WordPress development. Once I got that installed, I created a new site within Local. I opened the files in VS Code and started editing the CSS and JavaScript files. I noticed that when I made changes to the files, I had to refresh the browser to see the changes.
+
+I wanted to see the changes immediately without having to refresh the browser.
+
+I started looking for a solution and found a few options (BrowserSync and other examples here). I've already been using Vite for my React and Astro projects so I'm aware of it's capabilities, but I had never thought about using it for WordPress. I configured Vite to watch my CSS and JavaScript files and after a little configuration in WordPress and Vite, I was able to see my changes on save. That's great but I still needed to be able to see my PHP changes without having to manually refresh the browser. I asked ChatGPT for help with this and it suggested the Vite plugin [vite-plugin-full-reload](https://www.npmjs.com/package/vite-plugin-full-reload). All I had to do to enable this plugin is import `fullReload` into `vite.config.js` and add the plugin to the config file:
+
+```js
+export default defineConfig({
+  plugins: [FullReload(["**/*.php"])],
+
+  // other code
+})
+```
+
+After getting the config file working, I needed to get everything working with Git. In previous WordPress projects, I used my `.gitignore` file to omit WordPress Core and third-party plugin files and only save my custom theme files and custom plugins to Git. Here's my `.gitignore`:
+
+```js
+# WordPress core
+/wp-admin/
+/wp-includes/
+/.htaccess
+/index.php
+/license.txt
+/local-xdebuginfo.php
+/readme.html
+/wp-activate.php
+/wp-blog-header.php
+/wp-comments-post.php
+/wp-config-sample.php
+/wp-cron.php
+/wp-links-opml.php
+/wp-load.php
+/wp-login.php
+/wp-mail.php
+/wp-settings.php
+/wp-signup.php
+/wp-trackback.php
+/xmlrpc.php
+/wp-content/index.php
+/wp-content/themes/index.php
+
+# WordPress configuration
+/wp-config.php
+
+# User-generated content
+/wp-content/uploads/
+
+# Caches
+/wp-content/cache/
+/wp-content/upgrade/
+
+/wp-content/themes/twentytwentyfive/
+/wp-content/themes/twentytwentyfour/
+/wp-content/themes/twentytwentythree/
+
+# Node
+node_modules/
+
+# Vite build output
+dist/
+
+# Environment / local files
+.env
+.DS_Store
+```
+
+I now wanted to be able to push my changes live. In my previous development environment, I've both manually and automated uploading files to my hosting environment. ChatGPT helped me set up a GitHub Actions workflow to automate this process.
+
+```yml
+name: Deploy NAME_OF_THEME
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: wp-content/themes/NAME_OF_THEME/package-lock.json
+
+      - name: Install Node dependencies
+        working-directory: wp-content/themes/NAME_OF_THEME
+        run: npm ci
+
+      - name: Build assets
+        working-directory: wp-content/themes/NAME_OF_THEME
+        run: npm run build
+
+      - name: Configure SSH
+        uses: webfactory/ssh-agent@v0.9.1
+        with:
+          ssh-private-key: ${{ secrets.DEPLOY_SSH_KEY }}
+
+      - name: Add HOSTNAME to known hosts
+        run: |
+          ssh-keyscan -p "${{ secrets.DEPLOY_PORT }}" "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Deploy theme
+        run: |
+          rsync -az \
+            -e "ssh -p ${{ secrets.DEPLOY_PORT }}" \
+            --exclude='node_modules/' \
+            --exclude='.git/' \
+            wp-content/themes/NAME_OF_THEME/ \
+            "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_PATH }}/wp-content/themes/NAME_OF_THEME/"
+
+      - name: Purge LiteSpeed cache
+        run: |
+          ssh -p "${{ secrets.DEPLOY_PORT }}" \
+            "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
+            "cd '${{ secrets.DEPLOY_PATH }}' && wp litespeed-purge all"
+```
+
+### Useful links:
+
+- [Mac Setup for Web Development 2026](https://www.robinwieruch.de/mac-setup-web-development/)
+- [macOS Setup Guide](https://sourabhbajaj.com/mac-setup/)
