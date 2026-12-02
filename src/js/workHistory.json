@@ -2,6 +2,55 @@
   "experience": {
     "jobs": [
       {
+        "companyName": "Great Lakes Psychology Group",
+        "companyLocation": "Troy, MI",
+        "timeEmployed": "February 2024 - April 2026",
+        "jobTitle": "Frontend Web Developer",
+        "technologyUsed": [
+          "Astro",
+          "WordPress",
+          "Figma",
+          "Salesforce Marketing Cloud",
+          "AMPscript",
+          "CloudPages",
+          "React Email",
+          "CSS",
+          "Tailwind CSS",
+          "Vite",
+          "API's",
+          "JavaScript",
+          "TypeScript",
+          "HTML",
+          "JSON",
+          "JSON-LD",
+          "Git",
+          "GitHub",
+          "Algolia"
+        ],
+        "roleOverview": [
+          "Developed and maintained corporate websites, marketing technology solutions, and shared digital infrastructure within the Creative Strategies department. Collaborated with designers, marketing professionals, and organizational stakeholders to improve digital experiences for patients and healthcare providers."
+        ],
+        "responsibilities": [
+          "Led front-end development for a corporate website redesign using Astro, TypeScript, and Tailwind CSS, establishing a modular architecture focused on scalability and maintainability.",
+
+          "Developed reusable UI components based on Figma designs to promote visual consistency, responsive behavior, and efficient development across web properties.",
+
+          "Architected a centralized, version-controlled data package to standardize organizational, location, and clinical specialty information across multiple websites.",
+
+          "Led recurring cross-functional design meetings and documented shared design standards to improve collaboration between designers and developers.",
+
+          "Developed reusable email components and templates using React Email and Salesforce Marketing Cloud to streamline email production and maintain brand consistency.",
+
+          "Developed interactive forms, CloudPages, and automated patient feedback workflows using Salesforce Marketing Cloud, JavaScript, and AMPscript.",
+
+          "Implemented technical SEO enhancements, including structured data using JSON-LD, semantic HTML, and page-level metadata.",
+
+          "Developed patient-facing resources, healthcare partner pages, and legal and compliance content using reusable component architecture.",
+
+          "Established repository-level guidelines for AI-assisted development, incorporating AI tools while evaluating generated code for quality, accuracy, and maintainability."
+        ]
+      },
+      {
         "companyName": "Tether Tools",
         "companyLocation": "Phoenix, AZ",
         "timeEmployed": "November 2016 - May 2022",
