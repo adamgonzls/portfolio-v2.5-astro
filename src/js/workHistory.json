@@ -71,18 +71,31 @@
           "Google Analytics",
           "Google Optimize"
         ],
-        "responsibilities": [
-          "Write custom plugins to add capabilities and enhance functionality of websites. Features added included communicating with API's for licensing and email campaigns, creating custom post types for hardware compatibility database and software distribution, and centralizing reusable UI elements for visual continuity and improved maintenance.",
-          "Utilize HTML, CSS, JavaScript, PHP, and SQL to add content and features to websites. Added features include shopping cart integrations, creating dashboards to allow website updates by non-developers, and added abilities to the backend such as setting product status and modifying the appearance on the frontend based on that data.",
-          "Research and test features using Google Optimize. Implement features based on tests to improve user experience and increase sales; In one two-year period, increased web sales by 280%.",
-          "Manage and migrate multiple web properties, including production and development environments. Management of sites includes code optimization, researching and updating plugins, adding new features, and utilizing Git/GitLab for version control.",
-          "Partner with team members across organization to accomplish varying goals. Accomplishments include better/automated coordination of inventory with Operations team, simplified navigation of products for Sales team, dealer partners, and distributors, and training customer service on custom-written job-oriented tools."
+        "roleOverview": [
+          "Led the development, maintenance, and continuous improvement of corporate websites and eCommerce platforms. Served as the primary WordPress developer, building custom solutions to support sales, marketing, operations, and customer service initiatives."
         ],
-        "additionalResponsibilities": [
-          "Launch email campaigns via 3rd-party marketing tools (Salesforce Marketing Cloud, Mailchimp)",
-          "Developed responsive HTML email templates",
-          "Implemented version control (Git, GitHub, GitLab, Bitbucket) on all web assets"
-        ]
+        "responsibilities": [
+          "Developed custom WordPress plugins and extended existing platform functionality to address organization-specific business requirements.",
+
+          "Integrated third-party APIs to support software licensing, email marketing campaigns, and eCommerce functionality.",
+
+          "Designed and implemented custom post types to manage hardware compatibility information and software distribution.",
+
+          "Created reusable UI components to improve visual consistency and simplify ongoing website maintenance.",
+
+          "Extended WooCommerce functionality through shopping cart integrations, custom product management capabilities, and dynamic product presentation.",
+
+          "Developed administrative dashboards and content management tools that enabled non-technical team members to independently maintain website content, including specialized content types.",
+          "Conducted A/B testing using Google Optimize and implemented data-informed improvements that contributed to a 280% increase in online sales over a two-year period.",
+          "Managed and migrated multiple web properties, including production and development environments, while overseeing performance optimization, plugin maintenance, and platform updates.",
+          "Established version control practices for web development projects using Git, GitHub, GitLab, and Bitbucket.",
+          "Collaborated with operations teams to streamline inventory management and automate inventory-related processes.",
+          "Improved product discovery and navigation for internal sales teams, dealer partners, distributors, and customers.",
+          "Developed internal tools and provided training to customer service staff to improve operational workflows.",
+          "Implemented and maintained Sensei LMS to support online learning initiatives.",
+          "Developed responsive HTML email templates and executed marketing campaigns using Salesforce Marketing Cloud and Mailchimp."
+        ],
+        "additionalResponsibilities": []
       },
       {
         "companyName": "atmosol",
@@ -91,18 +104,21 @@
         "jobTitle": "Web Developer",
         "technologyUsed": [
           "Shopify",
-          "JavaScript",
           "Liquid",
+          "JavaScript",
           "jQuery",
           "HTML",
           "CSS/SCSS",
           "Gulp",
           "API's"
         ],
+        "roleOverview": "Developed and customized eCommerce websites for small businesses and enterprise clients within a collaborative digital agency environment. Worked alongside developers and product managers to translate business requirements and design specifications into functional online shopping experiences.",
         "responsibilities": [
-          "Worked with a team of developers and product managers to discuss, plan, and implement features on ecommerce websites for SMB and enterprise clients. Technologies used include: Liquid templating language, HTML, CSS (SCSS), JavaScript, jQuery, and various third-party APIs.",
-          "Reference brand style guides and mock-ups to develop aesthetically pleasing, functional, and compliant ecommerce websites.",
-          "In a span of a few months, learned and mastered the Shopify platform and became atmosol's subject expert. This accomplishment led to websites that better fit our customers needs and the ability to better forecast development needs."
+          "Developed and customized Shopify storefronts using Liquid, JavaScript, HTML, and SCSS.",
+          "Implemented eCommerce features and third-party API integrations based on client requirements.",
+          "Translated brand guidelines and design mockups into functional, visually consistent online shopping experiences.",
+          "Collaborated with developers and product managers to define technical requirements, plan implementations, and deliver client projects.",
+          "Became the organization's Shopify subject matter expert within several months, helping the team better evaluate platform capabilities, anticipate development requirements, and deliver solutions aligned with client needs."
         ]
       },
       {
@@ -114,16 +130,21 @@
           "MacOS",
           "Microsoft Windows",
           "Windows Server",
-          "CMS",
-          "PowerShell",
-          "Patch Management",
           "Microsoft Active Directory",
-          "Microsoft Exchange Server"
+          "Microsoft Exchange Server",
+          "PowerShell",
+          "Content Management Systems",
+          "Patch Management"
         ],
+        "roleOverview": "Provided organization-wide technical support, systems administration, and IT infrastructure support for a destination marketing organization. Maintained enterprise systems, network infrastructure, workstations, and business applications while supporting employee productivity, information security, and business continuity. Developed technical documentation and conducted employee training to improve technology adoption across departments.",
         "responsibilities": [
-          "Support all levels of staff with technical issues. Issues range in a wide variety of scope as any hardware or software problems would be referred to me for further investigation.",
-          "Trained staff on any and all hardware and software utilized by the organization. Training sessions were taught live with written material to accompany session.",
-          "Manage and maintain network security. Responsible for setting up, updating, and removing users privileges on our network in a timely manner."
+          "Provided technical support to employees across all organizational levels, diagnosing and resolving hardware, software, and system-related issues.",
+          "Administered user accounts, access permissions, and network security policies to maintain secure access to organizational resources.",
+          "Supported Windows Server, Active Directory, and Microsoft Exchange environments.",
+          "Assisted with system maintenance, software updates, and patch management across organizational technology resources.",
+          "Developed written technical documentation and instructional materials to support employee training.",
+          "Conducted live training sessions to help employees effectively utilize organizational hardware and software.",
+          "Translated technical concepts into accessible instructions for employees with varying levels of technical proficiency."
         ]
       }
     ]
