@@ -1,4 +1,18 @@
 ---
+type Item = {
+  name: string
+  html_url: string
+  topics: string[]
+  homepage?: string
+  featureImage?: string
+  description: string
+}
+
+interface Props {
+  item: Item
+  cardTheme?: string
+}
+
 import gitHubPlaceholder from '../assets/images/github-placeholder.jpg'
 import {normalizeGitHubRepoName} from '../js/utilities'
 
@@ -9,12 +23,6 @@ const filteredTopics = topicsArray.filter(value => value !== 'featured-repo')
 ---
 
 <style>
-  .card[data-theme="light"] {
-    /* background-color: var(--mine-shaft); */
-  }
-  .card[data-theme="light"] a {
-    /* color: var(--white); */
-  }
   .card {
     border-radius: var(--rounded-corners);
     padding: 1em;

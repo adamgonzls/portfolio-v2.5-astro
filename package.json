@@ -9,15 +9,22 @@
     "preview": "astro preview"
   },
   "devDependencies": {
+    "@astrojs/check": "0.3.4",
     "@astrojs/mdx": "^2.0.3",
     "@astrojs/react": "^3.0.9",
     "astro": "^4.0.9",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "typescript": "5.3.3"
   },
   "dependencies": {
     "@astrojs/partytown": "^2.0.4",
     "@astrojs/sitemap": "^3.1.4",
     "date-fns": "^2.28.0"
+  },
+  "overrides": {
+    "@astrojs/check": {
+      "@astrojs/language-server": "2.5.5"
+    }
   }
 }
