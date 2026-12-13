@@ -1,0 +1,33 @@
+---
+interface Props {
+  technologyUsed: string[]
+}
+
+const { technologyUsed } = Astro.props
+---
+<style>
+.badge-row {
+  padding-left: 0;
+  font-size: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  list-style-type: none;
+  gap: .25em;
+}
+
+.badge-row__badge {
+  border-radius: var(--rounded-corners);
+  border: 1px solid var(--off-white);
+  padding: 0.5em 1.25em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+</style>
+
+
+<ul class="badge-row">
+  {technologyUsed.map((tech, i, {length}) => {
+    return i === length -1 ? <li class="badge-row__badge">{tech}</li> : <li class="badge-row__badge">{tech}</li>
+  })}
+</ul>
