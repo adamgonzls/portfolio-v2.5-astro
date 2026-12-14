@@ -27,9 +27,7 @@
           "GitHub",
           "Algolia"
         ],
-        "roleOverview": [
-          "Developed and maintained corporate websites, marketing technology solutions, and shared digital infrastructure within the Creative Strategies department. Collaborated with designers, marketing professionals, and organizational stakeholders to improve digital experiences for patients and healthcare providers."
-        ],
+        "roleOverview": "Developed and maintained corporate websites, marketing technology solutions, and shared digital infrastructure within the Creative Strategies department. Focused on scalable front-end architecture, reusable component systems, and cross-functional collaboration to improve digital experiences for patients, healthcare providers, and internal stakeholders.",
         "responsibilities": [
           "Led front-end development for a corporate website redesign using Astro, TypeScript, and Tailwind CSS, establishing a modular architecture focused on scalability and maintainability.",
 
@@ -71,9 +69,7 @@
           "Google Analytics",
           "Google Optimize"
         ],
-        "roleOverview": [
-          "Led the development, maintenance, and continuous improvement of corporate websites and eCommerce platforms. Served as the primary WordPress developer, building custom solutions to support sales, marketing, operations, and customer service initiatives."
-        ],
+        "roleOverview": "Led the development and continuous improvement of corporate websites and eCommerce platforms. Served as the primary WordPress developer, delivering custom integrations, content management solutions, and internal tools that supported business growth, operational efficiency, and customer experience.",
         "responsibilities": [
           "Developed custom WordPress plugins and extended existing platform functionality to address organization-specific business requirements.",
 
@@ -111,7 +107,7 @@
           "Gulp",
           "API's"
         ],
-        "roleOverview": "Developed and customized eCommerce websites for small businesses and enterprise clients within a collaborative digital agency environment. Worked alongside developers and product managers to translate business requirements and design specifications into functional online shopping experiences.",
+        "roleOverview": "Developed and customized Shopify storefronts within a collaborative digital agency environment serving small businesses and enterprise clients. Translated business requirements and design specifications into functional eCommerce experiences while developing specialized expertise in the Shopify platform.",
         "responsibilities": [
           "Developed and customized Shopify storefronts using Liquid, JavaScript, HTML, and SCSS.",
           "Implemented eCommerce features and third-party API integrations based on client requirements.",
@@ -135,7 +131,7 @@
           "Content Management Systems",
           "Patch Management"
         ],
-        "roleOverview": "Provided organization-wide technical support, systems administration, and IT infrastructure support for a destination marketing organization. Maintained enterprise systems, network infrastructure, workstations, and business applications while supporting employee productivity, information security, and business continuity. Developed technical documentation and conducted employee training to improve technology adoption across departments.",
+        "roleOverview": "Supported organization-wide technology operations through technical support, systems administration, and IT infrastructure maintenance. Developed internal processes, technical documentation, and employee training resources to improve operational efficiency, system reliability, and technology adoption.",
         "responsibilities": [
           "Provided technical support to employees across all organizational levels, diagnosing and resolving hardware, software, and system-related issues.",
           "Administered user accounts, access permissions, and network security policies to maintain secure access to organizational resources.",
