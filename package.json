@@ -6,7 +6,10 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:watch": "astro check --watch",
+    "astro": "astro"
   },
   "devDependencies": {
     "@astrojs/check": "0.3.4",
