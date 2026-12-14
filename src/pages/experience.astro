@@ -5,10 +5,12 @@ import AuthorFact from '../components/AuthorFact.astro'
 import ResumeHref from '../assets/Adam Gonzales Developer Resume.pdf'
 import GitHubSection from '../components/GitHubSection.astro';
 import data from '../js/techExperience.json'
-import jobData from '../js/workHistory.json'
+import workHistoryData from '../js/workHistory.json'
+import type { WorkHistory } from '../types/experience'
 
+const workHistory: WorkHistory = workHistoryData
 const {technologies} = data
-const {jobs} = jobData.experience
+const {jobs} = workHistory.experience
 const pageTitle="Experience"
 const description = "Adam Gonzales' experience as a web developer. Technologies he has experience with including JavaScript, CSS, and PHP. A summary of his employment history and his work on GitHub"
 ---
