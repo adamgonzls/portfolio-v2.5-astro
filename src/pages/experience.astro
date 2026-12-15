@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro'
 import BadgeRow from '../components/ui/BadgeRow.astro'
 import AuthorFact from '../components/AuthorFact.astro'
-import ResumeHref from '../assets/Adam Gonzales Developer Resume.pdf'
+import ResumeHref from '/documents/adam-gonzales-web-developer-resume.pdf'
 import GitHubSection from '../components/GitHubSection.astro';
 import data from '../js/techExperience.json'
 import workHistoryData from '../js/workHistory.json'
@@ -31,10 +31,6 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
   
   .section--dark h2 {
     color: var(--accent-color);
-  }
-  
-  .brand-button {
-    margin-bottom: 1em;
   }
 
   .technology__container {
@@ -99,6 +95,10 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
     }
   }
 
+  #workHistory {
+    margin-bottom: 0;
+  }
+
   .work-history__technology {
     margin-bottom: .5em;
     padding-left: 0;
@@ -109,7 +109,6 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
   }
 
   .work-history__item {
-    margin-bottom: 1em;
     border-radius: var(--rounded-corners);
     padding: var(--space-6);
     background: var(--mine-shaft);
@@ -141,18 +140,6 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
     margin-bottom: 0;
   }
 
-  .experience__button-container h2 {
-    margin-bottom: .5em;
-  }
-
-  @media screen and (min-width: 500px) {
-    .experience__button-container {
-      margin-bottom: 2em;
-    }
-    .brand-button {
-      margin-bottom: 0;
-    }
-  }
 </style>
 
 <Base pageTitle={pageTitle} description={description}>
@@ -193,10 +180,18 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
   </section>
   
   <section class="section--dark">
-    <div class="container--max-width container--base-padding">
+    <div class="container--max-width container--base-padding stack">
+      <h2 id="workHistory">Work History</h2>
       <div class="experience__button-container">
-        <h2 id="workHistory">Work History</h2>
-        <a class="brand-button" href={ResumeHref} download="Adam Gonzales - Web Developer - Resume.pdf">Download Resume</a>
+        <div class="row">
+          <a
+            class="brand-button"
+            href="/documents/adam-gonzales-web-developer-resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >View Resume</a>
+          <a class="brand-button" href={ResumeHref} download="Adam Gonzales - Web Developer Resume.pdf">Download Resume</a>
+        </div>
       </div>
       {jobs.map(job => {
         const {jobTitle, companyName, companyLocation, technologyUsed, responsibilities, timeEmployed} = job
