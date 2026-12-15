@@ -1,13 +1,16 @@
 ---
 import Base from '../layouts/Base.astro'
+import BadgeRow from '../components/ui/BadgeRow.astro'
 import AuthorFact from '../components/AuthorFact.astro'
-import Resume from '../assets/adam-gonzales-resume-2023.pdf'
+import ResumeHref from '/documents/adam-gonzales-web-developer-resume.pdf'
 import GitHubSection from '../components/GitHubSection.astro';
 import data from '../js/techExperience.json'
-import jobData from '../js/workHistory.json'
+import workHistoryData from '../js/workHistory.json'
+import type { WorkHistory } from '../types/experience'
 
+const workHistory: WorkHistory = workHistoryData
 const {technologies} = data
-const {jobs} = jobData.experience
+const {jobs} = workHistory.experience
 const pageTitle="Experience"
 const description = "Adam Gonzales' experience as a web developer. Technologies he has experience with including JavaScript, CSS, and PHP. A summary of his employment history and his work on GitHub"
 ---
@@ -28,10 +31,6 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
   
   .section--dark h2 {
     color: var(--accent-color);
-  }
-  
-  .brand-button {
-    margin-bottom: 1em;
   }
 
   .technology__container {
@@ -96,8 +95,13 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
     }
   }
 
+  #workHistory {
+    margin-bottom: 0;
+  }
+
   .work-history__technology {
     margin-bottom: .5em;
+    padding-left: 0;
     display: flex;
     flex-wrap: wrap;
     list-style-type: none;
@@ -105,10 +109,13 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
   }
 
   .work-history__item {
-    margin-bottom: 1em;
     border-radius: var(--rounded-corners);
-    padding: 1em;
+    padding: var(--space-6);
     background: var(--mine-shaft);
+  }
+
+  .work-history__section h3 {
+    margin-bottom: var(--space-1);
   }
 
   .work-history__tenure {
@@ -120,47 +127,19 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
   }
 
   .work-history__company-location {
-    font-size: var(--fs-h5)
-  }
-  
-  @media screen and (min-width: 500px) {
-    .work-history__tenure {
-      display: flex;
-      align-items: baseline;
-    }
-  }
-
-  .work-history__section {
-    margin-bottom: 1em;
-  }
-
-  .work-history__responsibilities {
-    list-style-type: none;
+    font-size: var(--fs-h5);
+    margin-bottom: 0;
+    font-weight: var(--fw-regular);
   }
   
   .work-history__responsibilities > li {
-    margin-bottom: .75em;
+    margin-bottom: var(--space-2);
   }
 
   .work-history__responsibilities > li:last-child {
     margin-bottom: 0;
   }
 
-  @media screen and (min-width: 500px) {
-    .experience__button-container {
-      margin-bottom: 2em;
-      display: flex;
-      justify-content: flex-start;
-      align-items: center;
-      gap: 1em;
-    }
-    .experience__button-container h2 {
-      margin-bottom: 0;
-    }
-    .brand-button {
-      margin-bottom: 0;
-    }
-  }
 </style>
 
 <Base pageTitle={pageTitle} description={description}>
@@ -201,44 +180,42 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
   </section>
   
   <section class="section--dark">
-    <div class="container--max-width container--base-padding">
+    <div class="container--max-width container--base-padding stack">
+      <h2 id="workHistory">Work History</h2>
       <div class="experience__button-container">
-        <h2 id="workHistory">Work History</h2>
-        <a class="brand-button" href={Resume} download>Download Resume</a>
+        <div class="row">
+          <a
+            class="brand-button"
+            href="/documents/adam-gonzales-web-developer-resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >View Resume</a>
+          <a class="brand-button" href={ResumeHref} download="Adam Gonzales - Web Developer Resume.pdf">Download Resume</a>
+        </div>
       </div>
       {jobs.map(job => {
-        const {jobTitle, companyName, companyLocation, technologyUsed, responsibilities, additionalResponsibilities, timeEmployed} = job
+        const {jobTitle, companyName, companyLocation, technologyUsed, responsibilities, timeEmployed} = job
         
         return (
-          <div class="work-history__item">
+          <div class="work-history__item stack">
             <div class="work-history__section">
-              <h3 class="text--underline">{jobTitle}</h3>
+              <h3>{jobTitle}</h3>
               <div class="work-history__tenure">
-                <h4 class="work-history__company-name">{companyName}, <span class="work-history__company-location">{companyLocation}</span></h4>
+                <h4 class="work-history__company-name">{companyName}</h4>
+                <h4 class="work-history__company-location">{companyLocation}</h4>
                 <span>{timeEmployed}</span>
               </div>
             </div>
             <div class="work-history__section">
-              <h5 class="text--underline">Technologies Used:</h5>
-              <ul class="work-history__technology">
-                {technologyUsed.map((tech, i, {length}) => {
-                  return i === length -1 ? <li>{tech}</li> : <li>{tech},</li>
-                })}
-              </ul>
+              <h5>Technologies and Tools:</h5>
+              <BadgeRow technologyUsed={technologyUsed} />
             </div>
             <div class="work-history__section">
-              <h5 class="text--underline">Responsibilities:</h5>
+              <h5>Key Contributions:</h5>
               <ul class="work-history__responsibilities">
                 {responsibilities.map(responsibility => <li>{responsibility}</li>)}
               </ul>
             </div>
-            { additionalResponsibilities && (
-              <h5 class="text--underline">Additional Responsibilities:</h5>
-              <ul class="work-history__responsibilities">
-                {additionalResponsibilities.map(responsibility => <li>{responsibility}</li>)}
-              </ul>
-              )
-            }
           </div>
         )
       })}

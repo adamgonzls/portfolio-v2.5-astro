@@ -45,7 +45,7 @@ h4 {
 }
 
 h5 {
-  margin-bottom: 0.5em;
+  margin-bottom: var(--space-2);
   font-size: var(--fs-h5);
 }
 
