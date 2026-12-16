@@ -1,4 +1,4 @@
-import dateFns from 'date-fns'
+import dateFns from "date-fns"
 
 export function sortPosts(posts) {
   return posts.sort((a, b) => {
@@ -14,9 +14,26 @@ export function getPublishedPosts(posts) {
 }
 
 export function readableDate(date) {
-  return dateFns.format(new Date(date), 'do MMM yyyy')
+  return dateFns.format(new Date(date), "do MMM yyyy")
 }
 
 export function normalizeGitHubRepoName(name) {
-  return name.replace(/-/g, ' ').replace(/^./, (x) => x.toUpperCase())
+  return name.replace(/-/g, " ").replace(/^./, (x) => x.toUpperCase())
+}
+
+export const getYearsOfExperience = () => {
+  const startDate = new Date(2016, 2, 1)
+  const today = new Date()
+
+  let years = today.getFullYear() - startDate.getFullYear()
+
+  if (
+    today.getMonth() < startDate.getMonth() ||
+    (today.getMonth() === startDate.getMonth() &&
+      today.getDate() < startDate.getDate())
+  ) {
+    years--
+  }
+
+  return years
 }
