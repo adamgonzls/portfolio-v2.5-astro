@@ -57,27 +57,29 @@ header {
 }
 </style>
 
-<header class="container--base-padding container--max-width">
-  <span class="logo"><a href="/">codedbyadam</a></span>
-  <nav class="preload main-nav">
-    <ul class="nav-items">
-      <li>
-        <a class={`brand-link ${typeof currentPath === "string" && currentPath.length === 0 ? "active" : ""}`} href="/">Home</a>
-      </li>
-      <li>
-        <a class={`brand-link ${currentPath === "experience" ? "active" : ""}`} href="/experience">Experience</a>
-      </li>
-      <li>
-        <a class={`brand-link ${currentPath.includes("blog")  ? "active" : ""}`} href="/blog">Blog</a>
-      </li>
-      <li>
-        <a class={`brand-link ${currentPath === "about" ? "active" : ""}`} href="/about">About</a>
-      </li>
-      <li class="contact-link__container">
-        <a class="brand-button" href="mailto:hello@codedbyadam.com?subject=Hi%20Adam">Contact Adam</a>
-      </li>
-    </ul>
-  </nav>
-  
-  <button class="nav-toggle" aria-label="toggle navigation"><span class="hamburger"></span></button>
-</header>
+<div class="padding--gutter">
+  <header class="container--max-width">
+    <span class="logo"><a href="/">codedbyadam</a></span>
+    <nav class="preload main-nav">
+      <ul class="nav-items">
+        <li>
+          <a class={`brand-link ${typeof currentPath === "string" && currentPath.length === 0 ? "active" : ""}`} href="/">Home</a>
+        </li>
+        <li>
+          <a class={`brand-link ${currentPath === "experience" ? "active" : ""}`} href="/experience">Experience</a>
+        </li>
+        <li>
+          <a class={`brand-link ${currentPath.includes("blog")  ? "active" : ""}`} href="/blog">Blog</a>
+        </li>
+        <li>
+          <a class={`brand-link ${currentPath === "about" ? "active" : ""}`} href="/about">About</a>
+        </li>
+        <li class="contact-link__container">
+          <a class="brand-button" href="mailto:hello@codedbyadam.com?subject=Hi%20Adam">Contact Adam</a>
+        </li>
+      </ul>
+    </nav>
+    
+    <button class="nav-toggle" aria-label="toggle navigation"><span class="hamburger"></span></button>
+  </header>
+</div>
