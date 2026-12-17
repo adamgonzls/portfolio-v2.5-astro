@@ -4,7 +4,11 @@
   border: 1px solid red;
 }
 
-.padding--gutter {
+.padding-block {
+  padding-block: var(--spacing-section);
+}
+
+.padding-inline {
   padding-inline: var(--spacing-container);
 }
 
