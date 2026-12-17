@@ -1,6 +1,11 @@
 .container--max-width {
   margin-inline: auto;
-  max-width: 1200px;
+  max-width: var(--container-max-width);
+  border: 1px solid red;
+}
+
+.padding--gutter {
+  padding-inline: var(--spacing-container);
 }
 
 .container--base-padding {
