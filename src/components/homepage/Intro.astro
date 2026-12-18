@@ -1,76 +1,50 @@
 ---
+import BrandButton from '../ui/BrandButton.astro'
+import DownloadIcon from '../icons/DownloadIcon.astro'
+import ResumeHref from '/documents/adam-gonzales-web-developer-resume.pdf'
 import {getYearsOfExperience} from '../../js/utilities'
 const yearsOfExperience = getYearsOfExperience()
 ---
 
 <style>
-  .home-section {
-    padding-top: 2em;
-    padding-bottom: 2em;
-  }
-  /* .intro {
-    margin-right: auto;
-    margin-left: auto;
-    margin-bottom: 2em;
-    text-align: center;
-  } */
-
-  /* .intro__title {
-    margin-bottom: 0.35em;
-  } */
-
-  .about__subtitle {
-    margin-bottom: .5em;
+  .hero__eyebrow {
+    margin-bottom: 0;
     font-size: 1.5rem;
   }
 
-  .intro__tagline {
-    margin-bottom: .75em;
-    font-size: 1.1rem;
+  .hero__title {
+    margin-bottom: 0;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.15;
+    max-inline-size: 45ch;
+    text-wrap: balance;
   }
 
-  h1 {
-    font-weight: var(--fw-reg);
-  }
-
-  @media screen and (min-width: 600px) {
-    .intro {
-      margin-bottom: 2em;
-      text-align: unset;
-      display: grid;
-      align-items: center;
-      width: min-content;
-      grid-column-gap: 2em;
-      grid-template-areas: 
-        "img title"
-        "img subtitle"
-        "img tagline";
-      grid-template-columns: min-content 250px;
-    }
-    .about__subtitle {
-      align-self: start;
-      grid-column: -1 / 1;
-      grid-row: 2;
-      text-align: right;
-      position: relative;
-      left: -1.5em;
-      width: calc(100% + 3.5em);
-    }
-    .intro__tagline {
-      grid-area: tagline;
-      align-self: start;
-      grid-row: 3;
-    }
-    img:hover {
-      transform: skew(.75deg);
-    }
+  .hero__description {
+    margin-bottom: 0;
+    max-inline-size: 65ch;
+    line-height: 1.65;
+    font-size: 1.5rem;
   }
 </style>
 
-<section class="home-section" >
+<section class="hero padding-block padding-inline" >
   <div class="container--max-width stack">
-    <h1>Hi, I'm Adam Gonzales.</h1>
-    <h2>I'm a web developer who designs solutions for businesses and their users.</h2>
-    <p>I have {yearsOfExperience} years of professional web development experience and a background in visual communication. I develop thoughtful, maintainable solutions with the future in mind.</p>
+    <p class="hero__eyebrow">Hi, I'm Adam Gonzales.</p>
+    <h1 class="hero__title">I'm a web developer who designs solutions for businesses and their users.</h1>
+    <p class="hero__description">I have {yearsOfExperience} years of professional web development experience and a background in visual communication. I develop thoughtful, maintainable solutions with the future in mind.</p>
+    <div class="row">
+      <BrandButton href="/experience/">
+      View my experience
+      </BrandButton>
+      <BrandButton
+        href={ResumeHref}
+        variant="secondary"
+        download="Adam Gonzales - Web Developer - Resume.pdf"
+      >
+        Download resume
+        <DownloadIcon slot="icon-end" />
+      </BrandButton>
+    </div>
   </div>
 </section>
