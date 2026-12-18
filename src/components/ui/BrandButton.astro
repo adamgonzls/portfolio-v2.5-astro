@@ -1,0 +1,82 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'primary' | 'secondary' | 'tertiary';
+
+type Props = {
+  variant?: Variant;
+} & (
+  | ({ href: string } & HTMLAttributes<'a'>)
+  | ({ href?: never } & HTMLAttributes<'button'>)
+);
+
+const {
+  href,
+  variant = 'primary',
+  class: className,
+  ...attributes
+} = Astro.props;
+
+const Element = href === undefined ? 'button' : 'a';
+---
+
+<Element
+  href={href}
+  type={Element === 'button' ? 'button' : undefined}
+  class:list={[
+    'brand-button',
+    `brand-button--${variant}`,
+    className
+  ]}
+  {...attributes}
+>
+  <slot name="icon-start" />
+  <slot />
+  <slot name="icon-end" />
+</Element>
+
+<style>
+  .brand-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    inline-size: fit-content;
+
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid transparent;
+    border-radius: var(--rounded-corners);
+
+    font: inherit;
+    font-weight: var(--fw-bold);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .brand-button--primary {
+    background-color: var(--accent-color);
+    color: var(--darkness);
+  }
+
+  .brand-button--secondary {
+    background-color: transparent;
+    border-color: currentColor;
+    color: inherit;
+  }
+
+  .brand-button--tertiary {
+    background-color: transparent;
+    color: inherit;
+  }
+
+  .brand-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: var(--space-1);
+  }
+
+  .brand-button :global(svg) {
+    inline-size: 1em;
+    block-size: 1em;
+    flex-shrink: 0;
+  }
+</style>

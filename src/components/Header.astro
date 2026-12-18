@@ -1,4 +1,5 @@
 ---
+import BrandButton from './ui/BrandButton.astro'
 const urlPath = Astro.url.pathname
 const currentPath = urlPath.split('/')[1] ?? ''
 ---
@@ -84,7 +85,9 @@ header {
           <a class={`brand-link ${currentPath === "about" ? "active" : ""}`} href="/about">About</a>
         </li>
         <li class="contact-link__container">
-          <a class="brand-button" href="mailto:hello@codedbyadam.com?subject=Hi%20Adam">Contact Adam</a>
+          <BrandButton href="mailto:hello@codedbyadam.com?subject=Hi%20Adam">
+            Contact Adam
+          </BrandButton>
         </li>
       </ul>
     </nav>
