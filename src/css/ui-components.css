@@ -1,22 +1,26 @@
 .brand-button {
   display: inline-block;
   padding: 0.5em 1.25em;
-  border: 2px solid var(--accent-color);
+  border-color: inherit;
   border-radius: var(--rounded-corners);
   color: var(--mine-shaft);
   background-color: var(--accent-color);
   font-size: 1rem;
   cursor: pointer;
-  transition: box-shadow 200ms ease-in-out;
-  box-shadow: var(--brand-box-shadow);
+  border: 1px solid var(--darkness);
+  box-shadow: 3px 3px 0 var(--darkness);
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
 }
 
-.brand-button:hover,
-.brand-button:active {
-  box-shadow: var(--brand-box-shadow-hovered);
+.brand-button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--darkness);
 }
 
 .brand-button:active {
+  transform: translate(3px, 3px);
   box-shadow: none;
 }
 
