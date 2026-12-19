@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 100vh;
+  min-height: 100vh;
 }
 
 .main-nav {
@@ -85,6 +85,12 @@
   transform: translateX(0);
 }
 
+.nav-open .nav-toggle {
+  position: fixed;
+  inset-block-start: var(--spacing-section);
+  inset-inline-end: var(--spacing-container);
+}
+
 .nav-open .hamburger {
   transform: rotate(0.625turn);
 }
@@ -109,6 +115,12 @@
     align-items: center;
     background-color: unset;
     transform: unset;
+    max-block-size: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    overflow: visible;
+    max-block-size: none;
+    overscroll-behavior-y: auto;
   }
   .nav-items {
     height: unset;
@@ -119,6 +131,12 @@
   }
   .nav-toggle {
     display: none;
+  }
+}
+
+@media screen and (width < 700px) {
+  header {
+    min-block-size: 44px;
   }
 }
 
