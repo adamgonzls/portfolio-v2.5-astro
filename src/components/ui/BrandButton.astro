@@ -1,0 +1,121 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'primary' | 'secondary' | 'tertiary';
+
+type AnchorProps = HTMLAttributes<'a'> & {
+  href: string;
+};
+
+type ButtonProps = HTMLAttributes<'button'> & {
+  href?: never;
+};
+
+type Props = {
+  variant?: Variant;
+} & (AnchorProps | ButtonProps);
+
+const {
+  variant = 'primary',
+  class: className,
+  ...attributes
+} = Astro.props;
+
+const classes = [
+  'brand-button',
+  `brand-button--${variant}`,
+  className
+];
+---
+
+{
+  attributes.href !== undefined ? (
+    <a
+      {...attributes}
+      class:list={classes}
+    >
+      <slot name="icon-start" />
+      <slot />
+      <slot name="icon-end" />
+    </a>
+  ) : (
+    <button
+      {...attributes}
+      type={attributes.type ?? 'button'}
+      class:list={classes}
+    >
+      <slot name="icon-start" />
+      <slot />
+      <slot name="icon-end" />
+    </button>
+  )
+}
+
+<style>
+  .brand-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    inline-size: fit-content;
+
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--darkness);
+    border-radius: var(--rounded-corners);
+
+    font: inherit;
+    font-weight: var(--fw-bold);
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--darkness);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .brand-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--darkness);
+  }
+
+  .brand-button:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+
+  .brand-button--primary {
+    background-color: var(--accent-color);
+    color: var(--darkness);
+  }
+
+  .brand-button--secondary {
+    background-color: transparent;
+    border-color: currentColor;
+    color: inherit;
+  }
+
+  .brand-button--tertiary {
+    background-color: transparent;
+    color: inherit;
+  }
+
+  .brand-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: var(--space-1);
+  }
+
+  .brand-button :global(svg) {
+    inline-size: 1em;
+    block-size: 1em;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+  .brand-button {
+    transition: none;
+  }
+
+  .brand-button:hover,
+  .brand-button:active {
+    transform: none;
+  }
+}
+</style>

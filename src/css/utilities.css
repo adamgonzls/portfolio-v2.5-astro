@@ -1,7 +1,14 @@
 .container--max-width {
-  margin-right: auto;
-  margin-left: auto;
-  max-width: 1200px;
+  margin-inline: auto;
+  max-width: var(--container-max-width);
+}
+
+.padding-block {
+  padding-block: var(--spacing-section);
+}
+
+.padding-inline {
+  padding-inline: var(--spacing-container);
 }
 
 .container--base-padding {
