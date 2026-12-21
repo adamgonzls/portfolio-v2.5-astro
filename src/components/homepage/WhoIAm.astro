@@ -1,5 +1,5 @@
 ---
-import PageLink from './PageLink.astro'
+import BrandButton from '../ui/BrandButton.astro'
 import adamImage from '../../assets/images/2022-04-adam-purple-wall-1-800-1067.jpg'
 ---
 
@@ -51,7 +51,7 @@ import adamImage from '../../assets/images/2022-04-adam-purple-wall-1-800-1067.j
   }
 </style>
 
-<section id="myAbout" class="home-section">
+<section id="myAbout" class="padding-block padding-inline">
   <div class="container--max-width">
     <div class="outro">
       <h2 class="section__title">Who I am</h2>
@@ -62,6 +62,10 @@ import adamImage from '../../assets/images/2022-04-adam-purple-wall-1-800-1067.j
       </div>
       <img src={adamImage.src} alt="Adam">
     </div>
-    <PageLink class="pageLink" path='/about' text='About Me'/>
+    <div class="flex-center">
+      <BrandButton href="/about" variant="primary">
+        About Me
+      </BrandButton>
+    </div>
   </div>
 </section>

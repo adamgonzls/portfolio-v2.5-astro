@@ -1,6 +1,6 @@
 ---
 import GitHubSection from "../GitHubSection.astro"
-import PageLink from "./PageLink.astro"
+import BrandButton from "../ui/BrandButton.astro"
 ---
 
 <style>
@@ -35,7 +35,7 @@ import PageLink from "./PageLink.astro"
   }
 </style>
 
-<section id="myExperience" class="home-section">
+<section id="myExperience" class="padding-block padding-inline">
   <div class="container--max-width">
     <h2 class="section__title">My Experience</h2>
     <p>
@@ -57,6 +57,10 @@ import PageLink from "./PageLink.astro"
     </div>
     <h3>Some recent GitHub projects:</h3>
     <GitHubSection requestedPostAmount={3} />
-    <PageLink path="/experience" text="See my experience" />
+    <div class="flex-center">
+      <BrandButton href="/experience" variant="primary">
+        View my experience
+      </BrandButton>
+    </div>
   </div>
 </section>
