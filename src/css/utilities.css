@@ -11,6 +11,12 @@
   padding-inline: var(--spacing-container);
 }
 
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .container--base-padding {
   padding-right: 3em;
   padding-left: 3em;
