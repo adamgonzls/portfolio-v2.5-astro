@@ -14,6 +14,7 @@ export interface Frontmatter {
   updatedDate?: string
   draft: boolean
   contentType?: ContentType
+  organization?: string
   tags: string[]
   layout: string
 }
