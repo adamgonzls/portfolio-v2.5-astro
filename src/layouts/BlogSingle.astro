@@ -59,11 +59,15 @@ const {
         {readableDate(pubDate)}
         {updatedDate && ` (Updated on ${readableDate(updatedDate)})`}
       </p>
-      <img
-        class="blogPost_articleImage"
-        src={featuredImage.url}
-        alt={featuredImage.alt}
-      />
+      {
+        featuredImage && (
+          <img
+            class="blogPost_articleImage"
+            src={featuredImage.url}
+            alt={featuredImage.alt}
+          />
+        )
+      }
       <p class="blogPost__description">{description}</p>
       <slot>Default Blog Content</slot>
       <h3>Tags:</h3>
