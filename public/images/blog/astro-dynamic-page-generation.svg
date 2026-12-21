@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="540" viewBox="0 0 800 540" role="img" aria-labelledby="title description">
+  <title id="title">Dynamic page generation with Astro</title>
+  <desc id="description">The shared GitHub package provides version-controlled JSON data to Astro dynamic routes. getStaticPaths defines page paths and supplies data to reusable page templates, which generate state, city, and location-specific specialty pages at build time. Conceptual reconstruction of the development implementation.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1 L10 6 L1 11" fill="none" stroke="#bcbcbc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="800" height="540" fill="#080808"/>
+  <rect x="13" y="9" width="774" height="522" rx="12" fill="none" stroke="#393939"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#f4f4f4" text-anchor="middle">
+    <rect x="176" y="30" width="448" height="78" rx="11" fill="#13c5ad" stroke="#70d9cd" stroke-width="2"/>
+    <g fill="#101b19">
+      <text x="400" y="64" font-size="26" font-weight="700">Shared GitHub package</text>
+      <text x="400" y="91" font-size="20">Version-controlled JSON data</text>
+    </g>
+    <g fill="none" stroke="#bcbcbc" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)">
+      <path d="M400 108 V139"/>
+      <path d="M400 239 V269"/>
+    </g>
+    <rect x="176" y="145" width="448" height="94" rx="11" fill="#0e2522" stroke="#55ad9f" stroke-width="2"/>
+    <text x="400" y="176" font-size="20">Astro dynamic routes</text>
+    <text x="400" y="204" font-size="25" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">getStaticPaths()</text>
+    <text x="400" y="225" font-size="16" fill="#c3ded9">Defines route parameters and supplies page data</text>
+    <rect x="176" y="275" width="448" height="78" rx="11" fill="#141414" stroke="#737373" stroke-width="2"/>
+    <text x="400" y="306" font-size="25" font-weight="700">Reusable page templates</text>
+    <text x="400" y="334" font-size="20">Shared components and page layouts</text>
+    <g fill="none" stroke="#bcbcbc" stroke-width="2" stroke-linejoin="round">
+      <path d="M400 353 V380 H150 M400 380 H650"/>
+      <g marker-end="url(#arrow)">
+        <path d="M150 380 V405"/>
+        <path d="M400 380 V405"/>
+        <path d="M650 380 V405"/>
+      </g>
+    </g>
+    <g fill="#141414" stroke="#737373" stroke-width="2">
+      <rect x="39" y="411" width="222" height="74" rx="10"/>
+      <rect x="289" y="411" width="222" height="74" rx="10"/>
+      <rect x="539" y="411" width="222" height="74" rx="10"/>
+    </g>
+    <g font-size="21" font-weight="700">
+      <text x="150" y="441">State pages</text>
+      <text x="400" y="441">City pages</text>
+      <text x="650" y="441">Specialty pages</text>
+    </g>
+    <g font-size="17" fill="#cccccc">
+      <text x="150" y="466">e.g. Michigan</text>
+      <text x="400" y="466">e.g. Ann Arbor</text>
+      <text x="650" y="466">e.g. Anxiety in Ann Arbor</text>
+    </g>
+    <text x="30" y="513" text-anchor="start" font-size="14" fill="#cccccc">Conceptual reconstruction of the build-time page generation tested in development.</text>
+  </g>
+</svg>
