@@ -4,17 +4,14 @@ pageTitle: "Creating a Shared Source of Truth Across Multiple Websites"
 description: "How I leveraged GitHub Packages and Astro to centralize organizational data and scale page generation."
 contentType: case-study
 organization: "Great Lakes Psychology Group"
-featured: true
-pubDate: 2026-12-20
-updatedDate:
+pubDate: "2026-12-20"
+updatedDate: null
 draft: false
 featuredImage:
-  url: "/images/blog/macbook-ghibli.jpg"
-  alt: "A cheerful MacBook Pro character confidently lifts a barbell in a bright, airy gym."
+  url: "/images/blog/centralizing-data.svg"
+  alt: "Before-and-after architecture diagram illustrating the centralization of location and specialty data using a shared GitHub package."
 tags: ["Astro", "TypeScript", "GitHub", "JSON", "JSON-LD"]
 ---
-
-# Creating a Shared Source of Truth Across Multiple Websites
 
 During my time as a web developer at Great Lakes Psychology Group (GLPG), I identified an opportunity to improve how organizational data was maintained and distributed across multiple websites. By leveraging our existing development infrastructure, I was able to establish a centralized data source that supported a more scalable approach to web development.
 
@@ -27,8 +24,6 @@ Great Lakes Psychology Group and Find My Therapist relied on overlapping locatio
 When an office location was added, removed, or updated, the corresponding information needed to be updated across multiple websites. This introduced unnecessary maintenance and created the potential for inconsistent information.
 
 As I continued working on the redesign of the GLPG website, I wanted to establish a shared source of truth that could support both existing and future web properties.
-
-**[GRAPHIC PLACEHOLDER: Diagram illustrating two websites with independently maintained datasets versus two websites consuming a centralized data package.]**
 
 ## Choosing a Solution
 
@@ -54,7 +49,7 @@ The page architecture supported:
 
 By separating the data from the presentation layer, I was able to develop reusable page templates that maintained visual and structural consistency while accommodating variations in content.
 
-**[GRAPHIC PLACEHOLDER: Architectural diagram illustrating how the shared GitHub package supplies data to Astro's dynamic routes and reusable templates to generate state, city, and specialty pages.]**
+![Architecture diagram showing how a shared GitHub package supplies JSON data to Astro dynamic routes and reusable templates to generate state, city, and specialty pages.](/images/blog/astro-dynamic-page-generation.svg)
 
 Rather than manually creating and maintaining hundreds of individual pages, this approach provided a foundation for generating them programmatically.
 
