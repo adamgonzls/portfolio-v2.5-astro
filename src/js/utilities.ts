@@ -1,6 +1,8 @@
+import type { Post } from "../types/posts"
+
 import dateFns from "date-fns"
 
-export function sortPosts(posts) {
+export function sortPosts(posts: Post[]) {
   return posts.sort((a, b) => {
     const aDate = new Date(a.frontmatter.pubDate)
     const bDate = new Date(b.frontmatter.pubDate)
@@ -9,8 +11,16 @@ export function sortPosts(posts) {
   })
 }
 
-export function getPublishedPosts(posts) {
+export function getPublishedPosts(posts: Post[]) {
   return posts.filter((post) => !post.frontmatter.draft)
+}
+
+export function getBlogPosts(posts: Post[]) {
+  return posts.filter((post) => post.frontmatter.contentType !== "case-study")
+}
+
+export function getCaseStudies(posts: Post[]) {
+  return posts.filter((post) => post.frontmatter.contentType === "case-study")
 }
 
 export function readableDate(date) {
