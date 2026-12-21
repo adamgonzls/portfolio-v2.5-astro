@@ -3,13 +3,27 @@ import Base from "./Base.astro"
 import AuthorFact from "../components/AuthorFact.astro"
 import { readableDate } from "../js/utilities"
 const { frontmatter } = Astro.props
-const { pageTitle, pubDate, updatedDate, featuredImage, description, tags } =
-  frontmatter
+const {
+  pageTitle,
+  pubDate,
+  updatedDate,
+  featuredImage,
+  description,
+  tags,
+  contentType = "article"
+} = frontmatter
 ---
 
 <style>
   .blogPost {
     margin-bottom: 2em;
+  }
+  .blogPost__content-type {
+    margin-block-end: var(--space-2);
+    font-size: 0.875rem;
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
   }
   .blogPost__description {
     font-size: 1.25rem;
@@ -30,6 +44,11 @@ const { pageTitle, pubDate, updatedDate, featuredImage, description, tags } =
 <Base pageTitle={pageTitle} description={description}>
   <div class="container--max-width container--base-padding">
     <article class="blogPost">
+      {
+        contentType === "case-study" && (
+          <p class="blogPost__content-type">Case Study</p>
+        )
+      }
       <h1 class="page__title">{pageTitle}</h1>
       <p class="articleCard__date">
         {readableDate(pubDate)}
