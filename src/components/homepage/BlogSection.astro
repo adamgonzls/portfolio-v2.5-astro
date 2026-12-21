@@ -1,12 +1,15 @@
 ---
+import type { Post } from "../../types/posts"
+
 import BlogArticle from "./BlogArticle.astro"
 import PageLink from "./PageLink.astro"
-import {sortPosts, getPublishedPosts} from '../../js/utilities'
+import {sortPosts, getPublishedPosts, getBlogPosts} from '../../js/utilities'
 import '../../css/utilities.css'
 
-const posts = await Astro.glob('../../pages/blog/*.md*')
+const posts = await Astro.glob<Post>('../../pages/blog/*.md*')
 const publishedPosts = getPublishedPosts(posts)
-const sortedPosts = sortPosts(publishedPosts)
+const blogPosts = getBlogPosts(publishedPosts)
+const sortedPosts = sortPosts(blogPosts)
 const threeMostRecentPosts = sortedPosts.slice(0, 3)
 ---
 
