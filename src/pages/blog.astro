@@ -1,13 +1,16 @@
 ---
+import type { Post } from '../types/posts'
+
 import Base from '../layouts/Base.astro'
 import BlogArticle from '../components/homepage/BlogArticle.astro'
 import AuthorFact from '../components/AuthorFact.astro'
-import {sortPosts, getPublishedPosts, readableDate} from '../js/utilities'
+import {sortPosts, getPublishedPosts, getBlogPosts, readableDate} from '../js/utilities'
 
-const posts = await Astro.glob('./blog/*.md*')
+const posts = await Astro.glob<Post>('./blog/*.md*')
 const publishedPosts = getPublishedPosts(posts)
-const sortedPosts = sortPosts(publishedPosts)
-const firstPost = sortedPosts.shift()
+const blogPosts = getBlogPosts(publishedPosts)
+const sortedPosts = sortPosts(blogPosts)
+const [featuredPost, ...remainingPosts] = sortedPosts
 const pageTitle = "Developer Diaries"
 const description = "A blog page of articles writtten by Adam Gonzales regarding his web development experiences"
 ---
@@ -50,15 +53,15 @@ const description = "A blog page of articles writtten by Adam Gonzales regarding
     <h1 class="page__title">{pageTitle}</h1>
     <h2>A Web Developer's Notebook</h2>
     <div class="blog-feature">
-      <a href={firstPost.url}><img class="blog-feature__img card__image" src={firstPost.frontmatter.featuredImage.url} alt={firstPost.frontmatter.featuredImage.alt}/></a>
+      <a href={featuredPost.url}><img class="blog-feature__img card__image" src={featuredPost.frontmatter.featuredImage.url} alt={featuredPost.frontmatter.featuredImage.alt}/></a>
       <div class="blog-feature__text">
-        <h3><a class="brand-link" href={firstPost.url}>{firstPost.frontmatter.pageTitle}</a></h3>
-        <small class="articleCard__date">{readableDate(firstPost.frontmatter.pubDate)}</small>
-        <p>{firstPost.frontmatter.description}</p>
-        <a class="brand-link brand-link--callout" href={firstPost.url}>Read More</a>
+        <h3><a class="brand-link" href={featuredPost.url}>{featuredPost.frontmatter.pageTitle}</a></h3>
+        <small class="articleCard__date">{readableDate(featuredPost.frontmatter.pubDate)}</small>
+        <p>{featuredPost.frontmatter.description}</p>
+        <a class="brand-link brand-link--callout" href={featuredPost.url}>Read More</a>
       </div>
       <div class="card__row">
-        {sortedPosts.map(post => <BlogArticle {post} />)}
+        {remainingPosts.map(post => <BlogArticle {post} />)}
       </div>
     </div>
     <AuthorFact />
