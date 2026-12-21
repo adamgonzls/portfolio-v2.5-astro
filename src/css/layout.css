@@ -166,16 +166,16 @@
   padding-bottom: 2em;
 }
 
-.home-section:nth-child(even) {
+.home-section--dark {
   color: var(--white);
   background-color: var(--mine-shaft);
 }
 
-.home-section:nth-child(even) a {
+.home-section--dark a {
   color: var(--white);
 }
 
-.home-section:nth-child(even) .section__title {
+.home-section--dark .section__title {
   color: var(--accent-color);
 }
 
@@ -205,15 +205,12 @@
   }
 }
 
-#myBlog .pageLink .brand-button {
-  color: var(--darkness);
-}
-
 .blogPost_articleImage {
-  height: 400px;
-  width: 100%;
-  object-fit: cover;
-  margin-bottom: 1em;
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin-inline: auto;
+  margin-block-end: var(--space-4);
 }
 
 .blogPost_tip {

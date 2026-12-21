@@ -137,6 +137,10 @@
   gap: var(--stack-gap, var(--space-4));
 }
 
+.stack > * {
+  margin-block: 0;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;

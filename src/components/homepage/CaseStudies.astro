@@ -1,0 +1,85 @@
+---
+import type { Post } from "../../types/posts"
+
+import BlogArticle from "./BlogArticle.astro"
+import {sortPosts, getPublishedPosts, getCaseStudies} from '../../js/utilities'
+import BrandButton from "../ui/BrandButton.astro"
+import BadgeRow from "../ui/BadgeRow.astro"
+
+import '../../css/utilities.css'
+
+const posts = await Astro.glob<Post>('../../pages/blog/*.md*')
+const publishedPosts = getPublishedPosts(posts)
+const caseStudies = getCaseStudies(publishedPosts)
+---
+
+{
+  caseStudies.length > 0 && (
+    <section
+      class="padding-inline padding-block"
+      aria-labelledby="case-studies-title"
+    >
+      <div class="container--max-width stack">
+        <h2 id="case-studies-title">Case Studies</h2>
+
+        <div class="case-studies__list">
+          {caseStudies.map(({ frontmatter, url }) => (
+            <article class="case-study stack">
+              <div class="case-study__heading stack">
+                {
+                  frontmatter.organization && (
+                    <p class="case-study__organization">
+                      {frontmatter.organization}
+                    </p>
+                  )
+                }
+                <h3>{frontmatter.pageTitle}</h3>
+              </div>
+              <p>{frontmatter.description}</p>
+              <p class="case-study__tags">
+                {frontmatter.tags.join(" · ")}
+              </p>
+
+              {url && (
+                <BrandButton href={url} variant="primary">
+                  Read case study
+                </BrandButton>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .case-studies__list {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .case-study {
+    --stack-gap: var(--space-4);
+    border-block-start: 1px solid var(--off-white);
+    padding-block: var(--space-6);
+  }
+
+  .case-study:last-child {
+    border-block-end: 1px solid var(--mine-shaft);
+  }
+
+  .case-study__heading {
+    --stack-gap: var(--space-1);
+  }
+
+  .case-study__organization {
+    /* font-weight: var(--fw-bold); */
+    color: var(--off-white);
+  }
+
+  .case-study__tags {
+    font-size: 0.875rem;
+    color: var(--mine-shaft);
+  }
+</style>

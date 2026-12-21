@@ -1,67 +1,61 @@
 ---
-import PageLink from './PageLink.astro'
+import BrandButton from '../ui/BrandButton.astro'
 import adamImage from '../../assets/images/2022-04-adam-purple-wall-1-800-1067.jpg'
 ---
 
 <style>
-  img {
-    border-radius: var(--rounded-corners);
-    box-shadow: var(--brand-box-shadow);
-  }
+.about__layout {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
 
-  .outro {
-    margin-bottom: 2em;
-    text-align: center;
-  }
+.about__content {
+  --stack-gap: var(--space-4);
+  max-inline-size: 65ch;
+}
 
-  @media screen and (min-width: 600px) {
-    .outro {
-      margin-left: auto;
-      text-align: unset;
-      display: grid;
-      align-items: center;
-      grid-template-areas: 
-        "title        img"
-        "subtitle     img"
-        "description  img";
-      grid-column-gap: 2em;
-      grid-template-columns: 1fr 250px;
-    }
-    h2 {
-      grid-area: title;
-      margin-bottom: 0;
-      text-align: start;
-    }
-    img {
-      position: relative;
-      grid-area: img;
-      min-width: 250px;
-      max-width: 100%;
-      z-index: 2;
-    }
-    .about__subtitle {
-      padding-left: 2em;
-      position: relative;
-      grid-column: 1 / -1;
-      grid-row: 2;
-      left: -2em;
-      width: calc(100% + 4em);
-    }
+.about__image {
+  inline-size: 100%;
+  max-inline-size: 320px;
+  block-size: auto;
+  margin-inline: auto;
+  border-radius: var(--rounded-corners);
+}
 
+@media screen and (min-width: 700px) {
+  .about__layout {
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-12);
   }
+}
 </style>
 
-<section id="myAbout" class="home-section">
-  <div class="container--max-width">
-    <div class="outro">
-      <h2 class="section__title">Who I am</h2>
-      <p class="about__subtitle">Developer &amp; Designer</p>
-      <div>
-        <p>Hi I'm Adam, I'm a web developer who is passionate for web development, user experience, and continuous growth.</p>
-        <p>I appreciate good design, nature, and stimulating conversation.</p>
-      </div>
-      <img src={adamImage.src} alt="Adam">
+<section class="padding-block padding-inline">
+  <div class="container--max-width about__layout">
+    <div class="about__content stack">
+      <h2>A little about me</h2>
+      <p>
+        My background in visual communication and information technology
+        has shaped how I approach web development. I enjoy understanding
+        how things work, solving problems, and finding ways to make
+        things better.
+      </p>
+      <p>
+        Away from my computer, I enjoy woodworking, cycling, gardening,
+        and exploring the outdoors. I'm naturally curious and enjoy
+        learning new things, whether they involve technology or not.
+      </p>
+      <BrandButton href="/about" variant="primary">
+        More about me
+      </BrandButton>
     </div>
-    <PageLink class="pageLink" path='/about' text='About Me'/>
+    <img
+      class="about__image"
+      src={adamImage.src}
+      width={adamImage.width}
+      height={adamImage.height}
+      alt="Adam Gonzales"
+    />
   </div>
 </section>

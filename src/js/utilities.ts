@@ -1,6 +1,8 @@
-import dateFns from "date-fns"
+import type { Post } from "../types/posts"
 
-export function sortPosts(posts) {
+import { format, parseISO } from "date-fns"
+
+export function sortPosts(posts: Post[]) {
   return posts.sort((a, b) => {
     const aDate = new Date(a.frontmatter.pubDate)
     const bDate = new Date(b.frontmatter.pubDate)
@@ -9,12 +11,20 @@ export function sortPosts(posts) {
   })
 }
 
-export function getPublishedPosts(posts) {
+export function getPublishedPosts(posts: Post[]) {
   return posts.filter((post) => !post.frontmatter.draft)
 }
 
-export function readableDate(date) {
-  return dateFns.format(new Date(date), "do MMM yyyy")
+export function getBlogPosts(posts: Post[]) {
+  return posts.filter((post) => post.frontmatter.contentType !== "case-study")
+}
+
+export function getCaseStudies(posts: Post[]) {
+  return posts.filter((post) => post.frontmatter.contentType === "case-study")
+}
+
+export function readableDate(date: string) {
+  return format(parseISO(date), "do MMM yyyy")
 }
 
 export function normalizeGitHubRepoName(name) {

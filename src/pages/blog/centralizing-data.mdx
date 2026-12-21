@@ -1,0 +1,76 @@
+---
+layout: "../../layouts/BlogSingle.astro"
+pageTitle: "Creating a Shared Source of Truth Across Multiple Websites"
+description: "How I leveraged GitHub Packages and Astro to centralize organizational data and scale page generation."
+contentType: case-study
+organization: "Great Lakes Psychology Group"
+pubDate: "2026-12-20"
+updatedDate: null
+draft: false
+featuredImage:
+  url: "/images/blog/centralizing-data.svg"
+  alt: "Before-and-after architecture diagram illustrating the centralization of location and specialty data using a shared GitHub package."
+tags: ["Astro", "TypeScript", "GitHub", "JSON", "JSON-LD"]
+---
+
+During my time as a web developer at Great Lakes Psychology Group (GLPG), I identified an opportunity to improve how organizational data was maintained and distributed across multiple websites. By leveraging our existing development infrastructure, I was able to establish a centralized data source that supported a more scalable approach to web development.
+
+**Technologies:** Astro, TypeScript, JSON, GitHub Packages, JSON-LD
+
+## The Challenge
+
+Great Lakes Psychology Group and Find My Therapist relied on overlapping location, specialty, and service information. This data was maintained independently within each codebase.
+
+When an office location was added, removed, or updated, the corresponding information needed to be updated across multiple websites. This introduced unnecessary maintenance and created the potential for inconsistent information.
+
+As I continued working on the redesign of the GLPG website, I wanted to establish a shared source of truth that could support both existing and future web properties.
+
+## Choosing a Solution
+
+One consideration was whether to introduce a content management system, such as WordPress or Contentful, to manage this information. However, I wanted to avoid introducing another platform for the organization to maintain.
+
+After exploring potential solutions with the assistance of AI, I determined that a private GitHub package would meet our needs while leveraging our existing development infrastructure.
+
+This approach provided a centralized, version-controlled data source that could be distributed to multiple projects through standard dependency management.
+
+## Implementation
+
+I created and published a private GitHub package containing structured JSON data for locations, specialties, and services.
+
+Using Astro's `getStaticPaths()` function, I consumed this data to programmatically generate state, city, and location-specific specialty pages at build time.
+
+The page architecture supported:
+
+- Four states
+- 31 physical office locations
+- 16 specialties and therapeutic approaches
+- Cities with and without physical office locations
+- Location-specific metadata and JSON-LD structured data
+
+By separating the data from the presentation layer, I was able to develop reusable page templates that maintained visual and structural consistency while accommodating variations in content.
+
+![Architecture diagram showing how a shared GitHub package supplies JSON data to Astro dynamic routes and reusable templates to generate state, city, and specialty pages.](/images/blog/astro-dynamic-page-generation.svg)
+
+Rather than manually creating and maintaining hundreds of individual pages, this approach provided a foundation for generating them programmatically.
+
+## Results
+
+I successfully published the package, integrated it into the redesigned GLPG website, and validated its functionality within the development environment.
+
+The resulting architecture established a foundation for:
+
+- Reducing data duplication across web properties.
+- Simplifying updates to location and specialty information.
+- Maintaining consistent page structures and metadata.
+- Scaling geographic and specialty content without individually developing each page.
+- Supporting future integration with the Find My Therapist website.
+
+At the conclusion of my involvement, the package was functioning as intended within the GLPG development environment. Integration with Find My Therapist remained a future initiative.
+
+## Reflection
+
+This project reinforced the importance of evaluating technical solutions in the context of an organization's existing infrastructure, resources, and long-term needs.
+
+While introducing a dedicated CMS was a viable option, leveraging GitHub Packages provided a practical solution without adding another platform to maintain.
+
+Sometimes, developing a better solution isn't about introducing new technology. It's about making better use of the technology already available.

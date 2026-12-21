@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1100" viewBox="0 0 800 1100" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Before and after centralizing website data</title>
+  <desc id="diagram-desc">Previously, GLPG and Find My Therapist maintained location and specialty data separately. A shared GitHub package of version-controlled JSON data was validated in development for the Astro GLPG website, supporting reusable templates for four states, 31 physical locations, and 16 specialties. A dashed connection indicates the planned Find My Therapist integration.</desc>
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#999999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-white" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#eeeeee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="1100" fill="#080808"/>
+  <rect x="13" y="9" width="774" height="1082" rx="12" fill="none" stroke="#393939"/>
+
+  <g font-family="Arial, Helvetica, sans-serif" fill="#f4f4f4">
+    <!-- Before: independent sources -->
+    <text x="30" y="45" font-size="17" font-weight="600">Before: Independently maintained data</text>
+
+    <g fill="#141414" stroke="#737373" stroke-width="2">
+      <rect x="47" y="76" width="322" height="96" rx="11"/>
+      <rect x="431" y="76" width="322" height="96" rx="11"/>
+      <rect x="47" y="240" width="322" height="83" rx="11"/>
+      <rect x="431" y="240" width="322" height="83" rx="11"/>
+    </g>
+    <g fill="none" stroke="#999999" stroke-width="2" marker-end="url(#arrow-gray)">
+      <path d="M208 172 V233"/>
+      <path d="M592 172 V233"/>
+    </g>
+
+    <g text-anchor="middle">
+      <g font-size="24" font-weight="700">
+        <text x="208" y="116">Location &amp; specialty data</text>
+        <text x="592" y="116">Location &amp; specialty data</text>
+      </g>
+      <g font-size="23">
+        <text x="208" y="146">Maintained separately</text>
+        <text x="592" y="146">Maintained separately</text>
+      </g>
+      <g font-size="27" font-weight="500">
+        <text x="208" y="290">GLPG website</text>
+        <text x="592" y="290">Find My Therapist</text>
+      </g>
+      <text x="400" y="368" font-size="23" font-weight="600" fill="#e7aa62">Multiple maintenance points</text>
+    </g>
+
+    <path d="M30 403 H770" fill="none" stroke="#393939"/>
+
+    <!-- After: centralized source and actual/planned integrations -->
+    <text x="30" y="447" font-size="17" font-weight="600">After: Centralized, reusable data</text>
+
+    <rect x="172" y="479" width="456" height="111" rx="11" fill="#13c5ad" stroke="#70d9cd" stroke-width="2"/>
+    <g fill="#101b19" text-anchor="middle">
+      <text x="400" y="522" font-size="30" font-weight="700">Shared GitHub package</text>
+      <text x="400" y="561" font-size="24">Version-controlled JSON data</text>
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M400 590 V618 H222 V657" stroke="#eeeeee" stroke-width="2.5" marker-end="url(#arrow-white)"/>
+      <path d="M400 618 H596 V663" stroke="#999999" stroke-width="2" stroke-dasharray="8 7"/>
+    </g>
+
+    <rect x="47" y="663" width="350" height="111" rx="11" fill="#0e2522" stroke="#55ad9f" stroke-width="2"/>
+    <rect x="439" y="663" width="314" height="111" rx="11" fill="#0c0c0c" stroke="#888888" stroke-width="2" stroke-dasharray="8 6"/>
+    <g text-anchor="middle">
+      <text x="222" y="706" font-size="27" font-weight="700">Astro / GLPG</text>
+      <text x="222" y="743" font-size="23">Validated in development</text>
+      <text x="596" y="706" font-size="25" font-weight="700">Find My Therapist</text>
+      <text x="596" y="743" font-size="23">Future integration</text>
+    </g>
+
+    <!-- Scope of the GLPG implementation -->
+    <g stroke="#999999" stroke-width="2" fill="none" stroke-linejoin="round">
+      <path d="M222 774 V814 M150 844 V814 H650 V844 M400 814 V844"/>
+    </g>
+    <g fill="#141414" stroke="#666666" stroke-width="2">
+      <rect x="39" y="851" width="222" height="128" rx="11"/>
+      <rect x="289" y="851" width="222" height="128" rx="11"/>
+      <rect x="539" y="851" width="222" height="128" rx="11"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="46" font-weight="700">
+        <text x="150" y="904">4</text>
+        <text x="400" y="904">31</text>
+        <text x="650" y="904">16</text>
+      </g>
+      <g font-size="23">
+        <text x="150" y="945">States</text>
+        <text x="400" y="945">Physical locations</text>
+        <text x="650" y="945">Specialties</text>
+      </g>
+      <text x="400" y="1024" font-size="23" font-weight="600">Reusable templates and dynamic page generation</text>
+    </g>
+
+    <text x="30" y="1073" font-size="14.5" fill="#cccccc">Conceptual reconstruction of the architecture. Dashed lines indicate planned integration.</text>
+  </g>
+</svg>
