@@ -1,6 +1,6 @@
 import type { Post } from "../types/posts"
 
-import dateFns from "date-fns"
+import { format, parseISO } from "date-fns"
 
 export function sortPosts(posts: Post[]) {
   return posts.sort((a, b) => {
@@ -23,8 +23,8 @@ export function getCaseStudies(posts: Post[]) {
   return posts.filter((post) => post.frontmatter.contentType === "case-study")
 }
 
-export function readableDate(date) {
-  return dateFns.format(new Date(date), "do MMM yyyy")
+export function readableDate(date: string) {
+  return format(parseISO(date), "do MMM yyyy")
 }
 
 export function normalizeGitHubRepoName(name) {
