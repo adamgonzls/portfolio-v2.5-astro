@@ -1,7 +1,7 @@
 {
-  "technologies": [
+  "skillCategories": [
     {
-      "topic": "Technical Toolbox",
+      "topic": "Technical Skills",
       "languages": [
         {
           "technology": "JavaScript",
