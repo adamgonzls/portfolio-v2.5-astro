@@ -1,0 +1,90 @@
+---
+import type { WorkHistory } from '../../types/experience'
+import BrandButton from '../ui/BrandButton.astro'
+import ResumeHref from '/documents/adam-gonzales-web-developer-resume.pdf'
+import workHistoryData from '../../js/workHistory.json'
+import BadgeRow from '../ui/BadgeRow.astro'
+const workHistory: WorkHistory = workHistoryData
+const {jobs} = workHistory.experience
+---
+<style>
+  .work-history__item {
+    border-radius: var(--rounded-corners);
+    padding: var(--space-6);
+    background: var(--mine-shaft);
+  }
+
+  .work-history__section h3 {
+    margin-bottom: var(--space-1);
+  }
+
+  .work-history__company-name {
+    margin-bottom: 0;
+  }
+
+  .work-history__company-location {
+    font-size: var(--fs-h5);
+    margin-bottom: 0;
+    font-weight: var(--fw-regular);
+  }
+
+  .work-history__tenure {
+    gap: .75em;
+  }
+
+  .work-history__responsibilities > li {
+    margin-bottom: var(--space-2);
+  }
+
+  .work-history__responsibilities > li:last-child {
+    margin-bottom: 0;
+  }
+</style>
+
+
+
+<section class="section--extra-dark padding-block padding-inline">
+    <div class="container--max-width stack">
+      <h2 id="workHistory">Work History</h2>
+      <div class="experience__button-container">
+        <div class="row">
+          <a
+            class="brand-button"
+            href="/documents/adam-gonzales-web-developer-resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >View Resume</a>
+          <a class="brand-button" href={ResumeHref} download="Adam Gonzales - Web Developer Resume.pdf">Download Resume</a>
+        </div>
+        <BrandButton href="/blog" variant="primary">
+            View all articles
+          </BrandButton>
+      </div>
+      {jobs.map(job => {
+        const {jobTitle, companyName, companyLocation, technologyUsed, responsibilities, timeEmployed} = job
+        
+        return (
+          <div class="work-history__item stack">
+            <div class="work-history__section">
+              <h3>{jobTitle}</h3>
+              <div class="work-history__tenure">
+                <h4 class="work-history__company-name">{companyName}</h4>
+                <h4 class="work-history__company-location">{companyLocation}</h4>
+                <span>{timeEmployed}</span>
+              </div>
+            </div>
+            <div class="work-history__section">
+              <h5>Technologies and Tools:</h5>
+              <BadgeRow technologyUsed={technologyUsed} />
+            </div>
+            <div class="work-history__section">
+              <h5>Key Contributions:</h5>
+              <ul class="work-history__responsibilities">
+                {responsibilities.map(responsibility => <li>{responsibility}</li>)}
+              </ul>
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  </section>
