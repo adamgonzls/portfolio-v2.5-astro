@@ -166,16 +166,22 @@
   padding-bottom: 2em;
 }
 
-.home-section--dark {
+.section--dark {
   color: var(--white);
   background-color: var(--mine-shaft);
 }
 
-.home-section--dark a {
+.section--extra-dark {
+  color: var(--white);
+  background-color: var(--darkness);
+}
+
+.section--dark a,
+.section--extra-dark a {
   color: var(--white);
 }
 
-.home-section--dark .section__title {
+.section--dark .section__title {
   color: var(--accent-color);
 }
 

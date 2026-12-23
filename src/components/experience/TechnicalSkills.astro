@@ -1,0 +1,75 @@
+---
+import type { TechnicalSkills } from "../../types/skills"
+import data from "../../data/technicalSkills.json"
+const technicalSkills: TechnicalSkills = data
+const { skillCategories } = technicalSkills
+---
+
+<style>
+.skills__categories {
+  border-block-start: 1px solid var(--skills-divider);
+  --skills-divider: #d4d4d4;
+}
+
+.skills__category {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+  border-block-end: 1px solid var(--skills-divider);
+}
+
+.skills__category h3 {
+  margin: 0;
+  font-size: var(--fs-h4);
+}
+
+.skills__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills__list li {
+  position: relative;
+  padding-inline-start: var(--space-3);
+}
+
+.skills__list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.65em;
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+@media (min-width: 700px) {
+  .skills__category {
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-4);
+  }
+}
+
+</style>
+
+<section id="technicalSkills" class="padding-block padding-inline">
+  <div class="container--max-width">
+    <h2>Technical Skills</h2>
+    <div class="skills__categories">
+      {skillCategories.map(({ category, skills }) => (
+        <div class="skills__category stack">
+          <h3>{category}</h3>
+          <ul class="skills__list">
+            {skills.map(skill => <li>{skill}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

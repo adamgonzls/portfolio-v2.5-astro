@@ -1,0 +1,70 @@
+<section
+  id="education"
+  class="section--dark padding-block padding-inline"
+>
+  <div class="container--max-width">
+    <h2>Education &amp; Certifications</h2>
+
+    <div class="education__grid">
+      <div class="education__group">
+        <h3>Education</h3>
+
+        <div class="education__item">
+          <h4>Collins College</h4>
+          <p>Bachelor of Arts</p>
+          <p>Visual Communication</p>
+        </div>
+
+        <div class="education__item">
+          <h4>Rockit Bootcamp</h4>
+          <p>Certificate of Completion</p>
+          <p>Front-End Web Development</p>
+        </div>
+      </div>
+
+      <div class="education__group">
+        <h3>Certifications</h3>
+
+        <div class="education__item">
+          <h4>Salesforce</h4>
+          <p>Certified Marketing Cloud Email Specialist</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .education__grid {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .education__group h3 {
+    margin: 0 0 var(--space-3);
+  }
+
+  .education__item {
+    border-block-start: 1px solid var(--education-divider);
+    padding-block: var(--space-4);
+  }
+
+  .education__group {
+    --education-divider: rgb(255 255 255 / 20%);
+  }
+
+  .education__item h4 {
+    margin: 0 0 var(--space-2);
+  }
+
+  .education__item p {
+    margin: 0;
+  }
+
+  @media (min-width: 700px) {
+    .education__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-12);
+    }
+  }
+</style>

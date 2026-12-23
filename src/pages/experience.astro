@@ -1,42 +1,23 @@
 ---
 import Base from '../layouts/Base.astro'
-import BadgeRow from '../components/ui/BadgeRow.astro'
+import Navigation from '../components/experience/Navigation.astro'
+import WorkHistorySection from '../components/experience/WorkHistory.astro'
+import TechnicalSkillsSection from '../components/experience/TechnicalSkills.astro'
+import Education from '../components/experience/Education.astro'
+
 import AuthorFact from '../components/AuthorFact.astro'
-import ResumeHref from '/documents/adam-gonzales-web-developer-resume.pdf'
 import GitHubSection from '../components/GitHubSection.astro';
-import data from '../js/techExperience.json'
+
 import workHistoryData from '../js/workHistory.json'
 import type { WorkHistory } from '../types/experience'
 
 const workHistory: WorkHistory = workHistoryData
-const {technologies} = data
 const {jobs} = workHistory.experience
 const pageTitle="Experience"
 const description = "Adam Gonzales' experience as a web developer. Technologies he has experience with including JavaScript, CSS, and PHP. A summary of his employment history and his work on GitHub"
 ---
 
 <style>
-  .in-page-nav {
-    padding-left: 0;
-    list-style-type: none;
-    display: flex;
-    text-align: center;
-    gap: 1em;
-  }
-  
-  .section--dark {
-    color: var(--white);
-    background-color: var(--darkness);
-  }
-  
-  .section--dark h2 {
-    color: var(--accent-color);
-  }
-
-  .technology__container {
-    color: var(--white);
-  }
-
   .technology__title {
     margin-bottom: .25em;
   }
@@ -45,14 +26,6 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
     margin-bottom: 1.75em;
   }
 
-  .background--polygon {
-    padding-top: 10%;
-    padding-bottom: 6%;
-    background-color: var(--accent-color);
-    /* clip-path: polygon(50% 0%, 75% 4%, 100% 0, 100% 100%, 71% 92%, 43% 98%, 20% 92%, 0 100%, 0 9%, 16% 0); */
-    clip-path: polygon(100% 0, 100% 95%, 0 100%, 0 5%);
-    box-shadow: var(--brand-box-shadow);
-  }
   .technology__list {
     padding-left: 0;
     list-style-type: none;
@@ -95,10 +68,6 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
     }
   }
 
-  #workHistory {
-    margin-bottom: 0;
-  }
-
   .work-history__technology {
     margin-bottom: .5em;
     padding-left: 0;
@@ -107,139 +76,20 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
     list-style-type: none;
     gap: .25em;
   }
-
-  .work-history__item {
-    border-radius: var(--rounded-corners);
-    padding: var(--space-6);
-    background: var(--mine-shaft);
-  }
-
-  .work-history__section h3 {
-    margin-bottom: var(--space-1);
-  }
-
-  .work-history__tenure {
-    gap: .75em;
-  }
-
-  .work-history__company-name {
-    margin-bottom: 0;
-  }
-
-  .work-history__company-location {
-    font-size: var(--fs-h5);
-    margin-bottom: 0;
-    font-weight: var(--fw-regular);
-  }
-  
-  .work-history__responsibilities > li {
-    margin-bottom: var(--space-2);
-  }
-
-  .work-history__responsibilities > li:last-child {
-    margin-bottom: 0;
-  }
-
 </style>
 
 <Base pageTitle={pageTitle} description={description}>
-  <section>
-    <div class="container--max-width container--base-padding">
-      <h1 class="page__title">My Experience</h1>
-      <ul class="in-page-nav">
-        <li><a class="brand-link" href="#technologySection">Technical Toolbox</a></li>
-        <li><a class="brand-link" href="#workHistory">Work History</a></li>
-        <li><a class="brand-link" href="#gitHubProjects">GitHub Projects</a></li>
-        <li><a class="brand-link" href="#education">Education</a></li>
-      </ul>
-    </div>
-
-    {
-      technologies.map(topic => {
-        return (
-          <div class="background--polygon">
-            <div class="technology__container container--max-width container--base-padding">
-              <h2 id="technologySection" class="technology__title">{topic.topic}</h2>
-              <p class="technology__tagline">Languages, technologies, and skills I use to build successful projects:</p>
-              <ul class="technology__list ">
-                {topic.languages.map(language => {
-                  const {icon, technology} = language
-                  return (
-                    <li class="technology__item">
-                      <img class="technology__image" src={icon} alt={technology}>
-                      <span>{technology}</span>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-          </div>
-        )
-      })
-    } 
-  </section>
-  
-  <section class="section--dark">
-    <div class="container--max-width container--base-padding stack">
-      <h2 id="workHistory">Work History</h2>
-      <div class="experience__button-container">
-        <div class="row">
-          <a
-            class="brand-button"
-            href="/documents/adam-gonzales-web-developer-resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-          >View Resume</a>
-          <a class="brand-button" href={ResumeHref} download="Adam Gonzales - Web Developer Resume.pdf">Download Resume</a>
-        </div>
-      </div>
-      {jobs.map(job => {
-        const {jobTitle, companyName, companyLocation, technologyUsed, responsibilities, timeEmployed} = job
-        
-        return (
-          <div class="work-history__item stack">
-            <div class="work-history__section">
-              <h3>{jobTitle}</h3>
-              <div class="work-history__tenure">
-                <h4 class="work-history__company-name">{companyName}</h4>
-                <h4 class="work-history__company-location">{companyLocation}</h4>
-                <span>{timeEmployed}</span>
-              </div>
-            </div>
-            <div class="work-history__section">
-              <h5>Technologies and Tools:</h5>
-              <BadgeRow technologyUsed={technologyUsed} />
-            </div>
-            <div class="work-history__section">
-              <h5>Key Contributions:</h5>
-              <ul class="work-history__responsibilities">
-                {responsibilities.map(responsibility => <li>{responsibility}</li>)}
-              </ul>
-            </div>
-          </div>
-        )
-      })}
-    </div>
-  </section>
-
-  <section>
-    <div class="container--max-width container--base-padding">
+  <Navigation />
+  <WorkHistorySection jobs={jobs} />
+  <TechnicalSkillsSection />
+  <Education />
+  <section class="padding-block padding-inline">
+    <div class="container--max-width">
       <h2 id="gitHubProjects">GitHub Projects</h2>
       <GitHubSection cardTheme="light" />
     </div>
   </section>
-
-  <section class="section--dark">
-    <div class="container--max-width container--base-padding">
-      <h2 id="education">Education</h2>
-      <h3>Rockit Bootcamp</h3>
-      <p>Certificate of Completion - Front-End Web Development</p>
-      <h3>Collins College</h3>
-      <p>Bachelor of Arts - Visual Communication</p>
-    </div>
-  </section>
-
-  <div class="author-container container--max-width container--base-padding">
+  <div class="author-container container--max-width padding-block padding-inline">
     <AuthorFact />
   </div>
 </Base>
