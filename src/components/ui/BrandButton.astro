@@ -1,31 +1,35 @@
 ---
-import type { HTMLAttributes } from 'astro/types';
+import type { HTMLAttributes } from 'astro/types'
 
-type Variant = 'primary' | 'secondary' | 'tertiary';
+type Variant = 'primary' | 'secondary' | 'tertiary'
+type ButtonTheme = 'light' | 'dark'
 
 type AnchorProps = HTMLAttributes<'a'> & {
-  href: string;
-};
+  href: string
+}
 
 type ButtonProps = HTMLAttributes<'button'> & {
-  href?: never;
-};
+  href?: never
+}
 
 type Props = {
-  variant?: Variant;
-} & (AnchorProps | ButtonProps);
+  variant?: Variant
+  theme?: ButtonTheme
+} & (AnchorProps | ButtonProps)
 
 const {
   variant = 'primary',
+  theme = 'light',
   class: className,
   ...attributes
-} = Astro.props;
+} = Astro.props
 
 const classes = [
   'brand-button',
   `brand-button--${variant}`,
+  `brand-button--${theme}`,
   className
-];
+]
 ---
 
 {
@@ -53,6 +57,11 @@ const classes = [
 
 <style>
   .brand-button {
+    --button-border-color: var(--darkness);
+    --button-shadow-color: var(--darkness);
+    --button-text-color: var(--darkness);
+    --button-focus-color: var(--darkness);
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -60,26 +69,27 @@ const classes = [
     inline-size: fit-content;
 
     padding: var(--space-3) var(--space-4);
-    border: 1px solid var(--darkness);
+    border: 1px solid var(--button-border-color);
     border-radius: var(--rounded-corners);
 
     font: inherit;
     font-weight: var(--fw-bold);
     text-decoration: none;
     cursor: pointer;
-    box-shadow: 3px 3px 0 var(--darkness);
+    box-shadow: 3px 3px 0 var(--button-shadow-color);
     transition: transform 150ms ease, box-shadow 150ms ease;
   }
 
-  .brand-button:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 5px 5px 0 var(--darkness);
+  /* Themes */
+
+  .brand-button--dark {
+    --button-border-color: var(--white);
+    --button-shadow-color: var(--white);
+    --button-text-color: var(--white);
+    --button-focus-color: var(--white);
   }
 
-  .brand-button:active {
-    transform: translate(3px, 3px);
-    box-shadow: none;
-  }
+  /* Variants */
 
   .brand-button--primary {
     background-color: var(--accent-color);
@@ -89,18 +99,32 @@ const classes = [
   .brand-button--secondary {
     background-color: transparent;
     border-color: currentColor;
-    color: inherit;
+    color: var(--button-text-color);
   }
 
   .brand-button--tertiary {
     background-color: transparent;
-    color: inherit;
+    color: var(--button-text-color);
+  }
+
+  /* Interactive states */
+
+  .brand-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--button-shadow-color);
+  }
+
+  .brand-button:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
   }
 
   .brand-button:focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid var(--button-focus-color);
     outline-offset: var(--space-1);
   }
+
+  /* Icons */
 
   .brand-button :global(svg) {
     inline-size: 1em;
@@ -109,13 +133,13 @@ const classes = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-  .brand-button {
-    transition: none;
-  }
+    .brand-button {
+      transition: none;
+    }
 
-  .brand-button:hover,
-  .brand-button:active {
-    transform: none;
+    .brand-button:hover,
+    .brand-button:active {
+      transform: none;
+    }
   }
-}
 </style>
