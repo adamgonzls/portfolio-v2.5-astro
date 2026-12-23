@@ -6,12 +6,17 @@ import WorkHistorySection from '../components/experience/WorkHistory.astro'
 import AuthorFact from '../components/AuthorFact.astro'
 import ResumeHref from '/documents/adam-gonzales-web-developer-resume.pdf'
 import GitHubSection from '../components/GitHubSection.astro';
-import data from '../js/techExperience.json'
+
+import data from "../data/technicalSkills.json"
+import type { TechnicalSkills } from "../types/skills"
+
+const technicalSkills: TechnicalSkills = data
+const { skillCategories } = technicalSkills
+
 import workHistoryData from '../js/workHistory.json'
 import type { WorkHistory } from '../types/experience'
 
 const workHistory: WorkHistory = workHistoryData
-const {skillCategories} = data
 const {jobs} = workHistory.experience
 const pageTitle="Experience"
 const description = "Adam Gonzales' experience as a web developer. Technologies he has experience with including JavaScript, CSS, and PHP. A summary of his employment history and his work on GitHub"
@@ -81,30 +86,22 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
 <Base pageTitle={pageTitle} description={description}>
   <Navigation />
   <WorkHistorySection jobs={jobs} />
-  <section class="padding-block padding-inline">
-      {
-      skillCategories.map(topic => {
-        return (
-          <div class="container--max-width stack">
-            <div class="technology__container">
-              <h2 id="technologySection" class="technology__title">{topic.topic}</h2>
-              <ul class="technology__list ">
-                {topic.languages.map(language => {
-                  const {icon, technology} = language
-                  return (
-                    <li class="technology__item">
-                      <img class="technology__image" src={icon} alt={technology}>
-                      <span>{technology}</span>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-          </div>
-        )
-      })
-    } 
-  </section>
+  
+  <section id="technicalSkills" class="padding-block padding-inline">
+  <div class="container--max-width">
+    <h2>Technical Skills</h2>
+    <div class="skills__categories stack">
+      {skillCategories.map(({ category, skills }) => (
+        <div class="skills__category stack">
+          <h3>{category}</h3>
+          <ul class="skills__list">
+            {skills.map(skill => <li>{skill}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
 
   <section class="padding-block padding-inline">
     <div class="container--max-width">

@@ -1,0 +1,55 @@
+{
+  "skillCategories": [
+    {
+      "category": "Frontend Development",
+      "skills": [
+        "HTML",
+        "CSS",
+        "SCSS",
+        "JavaScript",
+        "TypeScript",
+        "Astro",
+        "React",
+        "Svelte",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "category": "CMS, eCommerce & Marketing",
+      "skills": [
+        "WordPress",
+        "WooCommerce",
+        "Shopify",
+        "Liquid",
+        "PHP",
+        "Salesforce Marketing Cloud",
+        "AMPscript",
+        "React Email"
+      ]
+    },
+    {
+      "category": "Design & User Experience",
+      "skills": [
+        "Figma",
+        "Affinity",
+        "Photoshop",
+        "Design Systems",
+        "Responsive Design",
+        "Web Accessibility"
+      ]
+    },
+    {
+      "category": "Development & Integrations",
+      "skills": [
+        "Git",
+        "GitHub",
+        "Node.js",
+        "Vite",
+        "REST APIs",
+        "GraphQL",
+        "SQL",
+        "JSON-LD"
+      ]
+    }
+  ]
+}
