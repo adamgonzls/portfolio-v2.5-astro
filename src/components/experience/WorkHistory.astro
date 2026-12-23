@@ -48,17 +48,25 @@ const {jobs} = workHistory.experience
       <h2 id="workHistory">Work History</h2>
       <div class="experience__button-container">
         <div class="row">
-          <a
-            class="brand-button"
-            href="/documents/adam-gonzales-web-developer-resume.pdf"
+          <BrandButton
+            href={ResumeHref}
+            variant="primary"
+            theme="dark"
+            download="Adam Gonzales - Web Developer Resume.pdf"
+          >
+            Download Resume
+          </BrandButton>
+
+          <BrandButton
+            href={ResumeHref}
+            variant="secondary"
+            theme="dark"
             target="_blank"
             rel="noopener noreferrer"
-          >View Resume</a>
-          <a class="brand-button" href={ResumeHref} download="Adam Gonzales - Web Developer Resume.pdf">Download Resume</a>
-        </div>
-        <BrandButton href="/blog" variant="primary">
-            View all articles
+          >
+            View Resume
           </BrandButton>
+        </div>
       </div>
       {jobs.map(job => {
         const {jobTitle, companyName, companyLocation, technologyUsed, responsibilities, timeEmployed} = job
