@@ -2,16 +2,14 @@
 import Base from '../layouts/Base.astro'
 import Navigation from '../components/experience/Navigation.astro'
 import WorkHistorySection from '../components/experience/WorkHistory.astro'
+import TechnicalSkillsSection from '../components/experience/TechnicalSkills.astro'
+import Education from '../components/experience/Education.astro'
 
 import AuthorFact from '../components/AuthorFact.astro'
 import ResumeHref from '/documents/adam-gonzales-web-developer-resume.pdf'
 import GitHubSection from '../components/GitHubSection.astro';
 
-import data from "../data/technicalSkills.json"
-import type { TechnicalSkills } from "../types/skills"
 
-const technicalSkills: TechnicalSkills = data
-const { skillCategories } = technicalSkills
 
 import workHistoryData from '../js/workHistory.json'
 import type { WorkHistory } from '../types/experience'
@@ -86,22 +84,7 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
 <Base pageTitle={pageTitle} description={description}>
   <Navigation />
   <WorkHistorySection jobs={jobs} />
-  
-  <section id="technicalSkills" class="padding-block padding-inline">
-  <div class="container--max-width">
-    <h2>Technical Skills</h2>
-    <div class="skills__categories stack">
-      {skillCategories.map(({ category, skills }) => (
-        <div class="skills__category stack">
-          <h3>{category}</h3>
-          <ul class="skills__list">
-            {skills.map(skill => <li>{skill}</li>)}
-          </ul>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
+  <TechnicalSkillsSection />
 
   <section class="padding-block padding-inline">
     <div class="container--max-width">
@@ -110,15 +93,7 @@ const description = "Adam Gonzales' experience as a web developer. Technologies 
     </div>
   </section>
 
-  <section class="section--dark padding-block padding-inline">
-    <div class="container--max-width stack">
-      <h2 id="education">Education</h2>
-      <h3>Collins College</h3>
-      <p>Bachelor of Arts - Visual Communication</p>
-      <h3>Rockit Bootcamp</h3>
-      <p>Certificate of Completion - Front-End Web Development</p>
-    </div>
-  </section>
+  <Education />
 
   <div class="author-container container--max-width padding-block padding-inline">
     <AuthorFact />
